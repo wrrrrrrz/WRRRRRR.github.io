@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master's programmes | Haaga-Helia University of Applied Sciences</title>
+<style>
+  :root{
+    --olive-900:#2F3A1C; --olive-700:#42521F; --olive-600:#556B2F;
+    --olive-400:#8A9A5B; --olive-200:#CBD5B2; --olive-50:#F3F5EA;
+    --ink:#222222; --muted:#5C6350; --line:#E1E5D5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+  img{display:block;max-width:100%;height:auto}
+  .wrap{width:min(1080px,92%);margin:0 auto}
+
+  header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--olive-900);font-weight:bold;font-size:15px;line-height:1.2}
+  .logo .mark{width:36px;height:36px;border-radius:50%;background:var(--olive-600);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+  nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  nav a{text-decoration:none;color:var(--ink);font-size:14px;padding:6px 2px;border-bottom:2px solid transparent;transition:color .25s,border-color .25s}
+  nav a:hover,nav a:focus-visible{color:var(--olive-600);border-color:var(--olive-400)}
+  nav a[aria-current="page"]{color:var(--olive-700);border-color:var(--olive-600);font-weight:bold}
+
+  .hero{position:relative;overflow:hidden}
+  .hero img{width:100%;height:clamp(220px,30vw,340px);object-fit:cover}
+  .hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(47,58,28,.9),rgba(47,58,28,.45))}
+  .hero .inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;color:#fff}
+  .hero h1{margin:0;font-size:clamp(24px,3.6vw,38px);line-height:1.2}
+  .hero p{margin:0;max-width:56ch;color:#EAF0DC;font-size:clamp(14px,1.5vw,16px)}
+
+  .btn{display:inline-block;background:var(--olive-600);color:#fff;text-decoration:none;padding:12px 24px;border-radius:6px;font-weight:bold;font-size:15px;border:0;cursor:pointer;transition:background .25s,transform .25s,box-shadow .25s}
+  .btn:hover,.btn:focus-visible{background:var(--olive-700);transform:translateY(-2px);box-shadow:0 8px 18px rgba(47,58,28,.25)}
+
+  section{padding:52px 0}
+  .band{background:var(--olive-50)}
+  h2{margin:0 0 8px;font-size:clamp(21px,2.4vw,28px);color:var(--olive-900)}
+  h3{margin:0 0 8px;font-size:17px}
+  .lead{margin:0 0 26px;max-width:72ch;color:var(--muted)}
+
+  .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--olive-400);border-radius:10px;padding:22px;transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(47,58,28,.13)}
+  .card p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+  .tag{display:inline-block;background:var(--olive-50);color:var(--olive-700);border:1px solid var(--olive-200);border-radius:999px;font-size:12px;padding:2px 10px;margin-bottom:10px}
+
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:var(--olive-700);color:#fff;font-weight:bold;white-space:nowrap}
+  tbody tr{transition:background .2s}
+  tbody tr:hover{background:var(--olive-50)}
+  tfoot td{background:var(--olive-50);font-weight:bold}
+
+  ul.checks{list-style:none;margin:0;padding:0;font-size:15px}
+  ul.checks li{position:relative;padding-left:26px;margin-bottom:10px;color:var(--muted)}
+  ul.checks li::before{content:"";position:absolute;left:0;top:9px;width:10px;height:10px;border-radius:50%;background:var(--olive-400)}
+
+  .facts{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:8px}
+  .fact{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .fact span{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .fact strong{font-size:20px;color:var(--olive-700)}
+
+  footer{background:var(--olive-900);color:#D8DFC4;padding:34px 0;font-size:14px}
+  footer a{color:#CBD5B2;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .fgrid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .fgrid h4{margin:0 0 8px;color:#fff;font-size:14px}
+  .fgrid p,.fgrid ul{margin:0;padding:0;list-style:none;line-height:1.9}
+  .copy{margin-top:24px;padding-top:14px;border-top:1px solid rgba(255,255,255,.15);font-size:13px;color:#9FAA85}
+
+  .fade{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .fade.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    .fade{opacity:1;transform:none}
+  }
+  @media (max-width:640px){section{padding:38px 0}nav ul{gap:12px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html">
+      <span class="mark" aria-hidden="true">HH</span>
+      Haaga-Helia University of Applied Sciences
+    </a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="page1.html">Bachelor's</a></li>
+        <li><a href="page2.html" aria-current="page">Master's</a></li>
+        <li><a href="index.html#continuous-learning">Continuous learning</a></li>
+        <li><a href="page3.html">Apply &amp; contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <img class="fade" src="assets/master-library.jpg" alt="Two master's students reading and taking notes at a long table in the university library">
+  <div class="veil" aria-hidden="true"></div>
+  <div class="wrap inner">
+    <h1>Master's programmes</h1>
+    <p>1.5-year degrees for professionals who want to move into leadership, development or specialist roles.</p>
+  </div>
+</div>
+
+<!-- ===== Overview ===== -->
+<section>
+  <div class="wrap">
+    <h2>Programme overview</h2>
+    <p class="lead">Master's studies at Haaga-Helia are built for people who already work. Contact teaching takes place two evenings a week, and every course assignment is connected to your own organisation.</p>
+    <div class="facts">
+      <div class="fact"><span>Length</span><strong>1.5 years</strong></div>
+      <div class="fact"><span>Scope</span><strong>90 ECTS</strong></div>
+      <div class="fact"><span>Language</span><strong>English</strong></div>
+      <div class="fact"><span>Mode</span><strong>Part-time</strong></div>
+    </div>
+    <div class="grid" style="margin-top:24px">
+      <article class="card fade">
+        <span class="tag">Business</span>
+        <h3>International Business Management</h3>
+        <p>Strategy, financial management and international growth for managers in export-driven companies.</p>
+      </article>
+      <article class="card fade">
+        <span class="tag">Tourism</span>
+        <h3>Tourism and Hospitality Management</h3>
+        <p>Service business development, sustainability and destination management in the Nordic travel market.</p>
+      </article>
+      <article class="card fade">
+        <span class="tag">Digital</span>
+        <h3>Digital Services and Business Development</h3>
+        <p>Service design, data-driven decision making and digital transformation projects.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Tuition ===== -->
+<section class="band">
+  <div class="wrap">
+    <h2>Tuition and funding</h2>
+    <p class="lead">Fees are charged per academic year. EU/EEA citizens and students with a permanent residence permit study free of charge.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Programme</th>
+            <th scope="col">Degree</th>
+            <th scope="col">Tuition (non-EU/EEA)</th>
+            <th scope="col">Scholarship</th>
+            <th scope="col">Next start</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>International Business Management</td><td>Master of Business Administration</td><td>13 500 € / year</td><td>50 % merit scholarship</td><td>August 2027</td></tr>
+          <tr><td>Tourism and Hospitality Management</td><td>Master of Hospitality Management</td><td>13 500 € / year</td><td>50 % merit scholarship</td><td>August 2027</td></tr>
+          <tr><td>Digital Services and Business Development</td><td>Master of Business Administration</td><td>13 500 € / year</td><td>50 % merit scholarship</td><td>January 2028</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="5">Total tuition for the degree: 20 250 € (1.5 years), scholarship deducted where granted.</td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Prospects ===== -->
+<section>
+  <div class="wrap">
+    <h2>Graduation prospects</h2>
+    <p class="lead">Graduates continue in expert and management positions, or move on to doctoral studies at a partner university.</p>
+    <ul class="checks">
+      <li>92 % of graduates are employed within one year of graduation</li>
+      <li>Typical titles: service manager, project manager, business developer, product owner</li>
+      <li>Average salary after graduation: 4 200 € per month in the Helsinki region</li>
+      <li>Thesis projects are commissioned by employers, and about one in three graduates is hired by the commissioner</li>
+      <li>Doctoral path available with Aalto University and other partner institutions</li>
+    </ul>
+    <p style="margin-top:26px"><a class="btn" href="page3.html">Ask about admission requirements</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h4>Haaga-Helia</h4>
+        <p>University of Applied Sciences<br>Helsinki · Finland</p>
+      </div>
+      <div>
+        <h4>Study</h4>
+        <ul>
+          <li><a href="page1.html">Bachelor's programmes</a></li>
+          <li><a href="page2.html">Master's programmes</a></li>
+          <li><a href="page3.html">Apply &amp; contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Admissions</h4>
+        <p><a href="page3.html">Send an enquiry</a><br>Mon–Fri 9–15</p>
+      </div>
+    </div>
+    <p class="copy">© 2026 Haaga-Helia University of Applied Sciences. Demo site created for a study project (DIG001IT1AE).</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var items = document.querySelectorAll('.fade');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
